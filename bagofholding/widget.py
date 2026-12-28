@@ -44,7 +44,9 @@ class BagTree(ipytree.Tree):  # type: ignore
             subentries = None
 
         label_base = path.split("/")[-1]
-        truncated_content = metadata.content_type.lstrip(Reducible.__module__)
+        truncated_content = metadata.content_type.removeprefix(
+            f"{Reducible.__module__}."
+        )
         label = f"{label_base} ({truncated_content})"
 
         icon = "file"
